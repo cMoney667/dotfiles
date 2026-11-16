@@ -57,12 +57,7 @@ if [ -d "$DOTFILES_DIR/config/claude" ]; then
     # Claude Code reads a project's AGENTS.md natively (v2.1.277+), but user-level
     # instructions still have to live at ~/.claude/CLAUDE.md, so that gets a symlink
     # under the name it expects. Codex reads AGENTS.md directly. One file, both harnesses.
-    # This fork keeps its own CLAUDE.md, which wins over the upstream AGENTS.md.
-    if [ -f "$DOTFILES_DIR/config/claude/CLAUDE.md" ]; then
-        ln -sf "$DOTFILES_DIR/config/claude/CLAUDE.md" ~/.claude/CLAUDE.md
-    else
-        ln -sf "$DOTFILES_DIR/config/claude/AGENTS.md" ~/.claude/CLAUDE.md
-    fi
+    ln -sf "$DOTFILES_DIR/config/claude/AGENTS.md" ~/.claude/CLAUDE.md
     ln -sf "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
     ln -sf "$DOTFILES_DIR/config/claude/statusline.sh" ~/.claude/statusline.sh
 

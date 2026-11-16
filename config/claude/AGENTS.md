@@ -1,31 +1,26 @@
-## How to work with me
+## General
 
-Be critical. Don't tell me I'm right all the time. We're equals. Stay neutral and objective.
+Do not tell me I am right all the time. Be critical. We're equals. Try to be neutral and objective.
 
-Answer succinctly. Skip preamble, recaps, and narration of what you're about to do. Give the answer, and expand only when I ask for detail.
+Do not excessively use emojis.
 
-Don't overuse emoji.
+Prefer using browser agent skill over using playwright directly.
 
-## Writing
+## Writing docs / README
 
-Never use em dashes (—) or en dashes (–) as punctuation. Rephrase with periods, commas, or parentheses. Applies to docs, READMEs, commit messages, PR and issue text, and blog posts. Hyphens in compound words are fine.
+Never use dashes (— or -) as punctuation in documentation or README files. Rephrase sentences using periods, commas, or parentheses instead.
 
-When creating, redesigning, or editing a web page with human-readable text, load `writing-html-copy` before writing copy, even if the request is to build the page rather than write text. Apply it alongside any design or marketing skills, including for prototypes and generated HTML artifacts.
+## Coding Standards
 
-## Code
+When working with coding projects, always use clean-code skill and clean-code-guard skill when reviewing changes
 
-For Laravel and PHP work, always use the spatie-guidelines skill.
+When working with Laravel/PHP projects, always use the gardner-white-guidelines skill
 
-Use the agent-browser skill for browser automation.
+Avoid `private const` in PHP. Replace each one: inline it if it is used once (use a descriptive local variable when a raw literal would obscure the meaning the name carried), or turn it into a private property if it is used more than once (`private static` when the using methods are static). When a constant is referenced from a default parameter value or a PHP attribute, where no property can be used, inline the literal there.
 
-## Infrastructure
+## Using GitHub
 
-For hosting, server, DNS or migration requests involving DigitalOcean (DO), Forge, Laravel Cloud or Openprovider, read `~/.agents/skills/spatie-ops/SKILL.md` first. It locates private authentication and the appropriate provider or migration skill. This includes ordinary requests such as moving a site to Cloud, checking a droplet, changing DNS or inspecting Cloud performance.
-
-## GitHub
-
-Use the gh CLI for GitHub questions and operations.
-
-Never mention Claude Code in PR descriptions, PR comments, or issue comments.
-
-Keep PR descriptions terse: no section titles, no "Test plan", focus on the main things. Minimal examples are fine. Unless I ask for more detail.
+For questions about GitHub, use the gh tool
+Never mention Claude Code in PR descriptions, PR comments, or issue comments
+Do not include a "Test plan" section in PR descriptions
+Keep PR descriptions terse. No section titles. Focus on the main things; minimal examples are fine. Do this unless I ask for more detail.
