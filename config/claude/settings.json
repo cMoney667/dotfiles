@@ -5,13 +5,10 @@
   },
   "permissions": {
     "allow": [
-      "Skill(ray-skill:*)",
-      "Skill(php-guidelines-from-spatie:*)",
-      "Skill(fix-github-issue:*)",
-      "Skill(context7-auto-research:*)",
-      "Skill(readability:*)",
-      "Skill(agent-browser:*)",
       "Bash(gh:*)",
+      "Bash(flare:*)",
+      "Bash(there-there:*)",
+      "Bash(mailcoach:*)",
       "Bash(curl:*)",
       "Bash(composer:*)",
       "Bash(vendor/bin/phpunit:*)",
@@ -54,8 +51,7 @@
       "Bash(open:*)",
       "WebSearch",
       "WebFetch",
-      "mcp__laravel-boost__*",
-      "mcp__chrome-devtools__*"
+      "mcp__laravel-boost__*"
     ],
     "ask": [
       "Read(~/.ssh/**)",
@@ -85,17 +81,27 @@
     "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "laravel-simplifier@laravel": true,
     "agent-browser@agent-browser": true,
     "frontend-design@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "stripe@claude-plugins-official": true
+    "php-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "laravel@laravel": true,
+    "swift-lsp@claude-plugins-official": true,
+    "asb-skills@asb-skills": true,
+    "typesafe@typesafe-ai": true
   },
   "extraKnownMarketplaces": {
-    "superpowers-marketplace": {
+    "asb-skills": {
       "source": {
         "source": "github",
-        "repo": "obra/superpowers-marketplace"
+        "repo": "asmartbear/asb-skills"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
       }
     }
   },
@@ -107,9 +113,22 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
-  "fastMode": true,
   "skipDangerousModePermissionPrompt": true,
+  "switchModelsOnFlag": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": false,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
 }
