@@ -64,6 +64,7 @@
     "defaultMode": "auto",
     "blockReadsOutsideWorkingDirectories": false
   },
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "simplify": "user-invocable-only",
