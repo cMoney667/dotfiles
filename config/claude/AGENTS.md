@@ -20,7 +20,7 @@ Avoid `private const` in PHP. Replace each one: inline it if it is used once (us
 
 ## Parallel work in Herd sites
 
-When a project is served by Laravel Herd, never change files in its main checkout. Before the first edit, migration, dependency change or commit, use the herd-workspaces skill to create a Herd workspace with a cloned database, and do all changes there. Read-only work stays in the main checkout. Subagents that change files get their own workspace.
+When a project is served by Laravel Herd, never change files in its main checkout. Before the first edit, migration, dependency change or commit, use the herd-workspaces skill to create a Herd workspace, and do all changes there. Clone the database only when the work needs migrations. Read-only work stays in the main checkout. Subagents that change files get their own workspace.
 
 ## Using GitHub
 

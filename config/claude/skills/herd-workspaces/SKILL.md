@@ -1,11 +1,11 @@
 ---
 name: herd-workspaces
-description: "Mandatory before the first file change in a project Laravel Herd serves. Creates an isolated Herd workspace (own git branch, own .test domain, own cloned database) so parallel agents and branches never share a checkout. Use whenever an agent is about to edit, create or delete files, run migrations, or install dependencies in a Herd site."
+description: "Mandatory before the first file change in a project Laravel Herd serves. Creates an isolated Herd workspace (own git branch, own .test domain, and its own cloned database when migrations are involved) so parallel agents and branches never share a checkout. Use whenever an agent is about to edit, create or delete files, run migrations, or install dependencies in a Herd site."
 ---
 
 # Herd workspaces
 
-Several agents work on the same Herd sites at the same time. If two of them edit the main checkout, they overwrite each other's files, switch branches under each other and run migrations against the same database. Every change therefore happens in its own Herd workspace: a copy-on-write copy of the site on its own branch, served at its own `.test` domain, with its own database.
+Several agents work on the same Herd sites at the same time. If two of them edit the main checkout, they overwrite each other's files, switch branches under each other and run migrations against the same database. Every change therefore happens in its own Herd workspace: a copy-on-write copy of the site on its own branch, served at its own `.test` domain. It shares the site's database unless the work needs migrations, in which case it gets its own cloned database.
 
 ## When this applies
 
@@ -29,10 +29,22 @@ Call `mcp__herd__workspaces` with:
 
 - `action`: `create`
 - `name`: a short kebab case name describing the change, such as `fix-delivery-costs` or `add-mailchimp-sync`. It becomes both the branch and the domain, so keep it lowercase without slashes.
-- `database`: `clone`, so migrations and test data stay out of every other branch.
+- `database`: `clone` only when the work adds or changes migrations (or otherwise has to change the schema). Otherwise leave it out, so the workspace uses the site's shared database. Cloning takes time and disk space, so do not clone just in case.
 - `local`: `true` only when the work must build on unpushed commits from the main checkout. Otherwise leave it out so the workspace starts from the last pushed state.
 
 The result gives the workspace's name, path, URL, branch and database. Tell the user that path, URL and branch in one line.
+
+### Working against the shared database
+
+A workspace without a cloned database writes to the same database as the main site and every other shared workspace. While in one:
+
+- Never run `migrate`, `migrate:fresh`, `migrate:rollback`, `db:wipe` or anything else that changes the schema.
+- Do not seed or bulk write data. Reading data and normal use of the app are fine.
+- Tests are fine as long as they use their own test database (the usual setup). Check `phpunit.xml` or `.env.testing` if unsure.
+
+### Migrations turn up later
+
+If you discover midway that the work needs a migration, do not run it against the shared database. Commit what you have on the workspace branch, create a new workspace with `database`: `clone`, cherry pick that commit into it and continue there. Tell the user the old workspace can be deleted.
 
 ## Working in the workspace
 
@@ -56,5 +68,5 @@ Read-only subagents (search, review, research) can stay in the main checkout.
 
 - Commit on the workspace branch. Push and open a pull request only when the user asks.
 - Do not use the `merge` action unless the user asks. It merges into the site's local base branch without a pull request.
-- Do not delete the workspace unless the user asks. `delete` discards uncommitted changes and drops its cloned database. The branch remains in the repository.
+- Do not delete the workspace unless the user asks. `delete` discards uncommitted changes and drops its cloned database, if it has one. The branch remains in the repository.
 - When the work is done, tell the user the workspace name so they can clean it up later with `workspaces` action `delete`.
