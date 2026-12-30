@@ -7,7 +7,7 @@ description: "Mandatory before the first file change in a project Laravel Herd s
 
 Several agents work on the same Herd sites at the same time. If two of them edit the main checkout, they overwrite each other's files, switch branches under each other and run migrations against the same database. Every change therefore happens in its own isolated checkout on its own branch.
 
-Disk space is limited, so pick the lightest isolation that is safe:
+Disk space is limited, so pick the lightest isolation that is safe, and remove it when its work is done (see "Sweeping finished work first" and "Finishing"):
 
 - **Git worktree** (the default). Used when the work leaves the database alone. It shares the site's database and needs no Herd workspace.
 - **Herd workspace with a cloned database**. Used only when the work changes the database: adding or changing migrations, altering the schema, seeding, or bulk writing data.
@@ -26,6 +26,17 @@ Reading code, answering questions, reviewing a diff and running read-only comman
 Before creating anything, check whether the current directory already is a worktree or workspace. `git worktree list` shows every worktree of the repository (Herd workspaces included), and `mcp__herd__workspaces` action `list` shows Herd workspaces. If your working directory is one of them, keep working there. Never create a worktree or workspace from inside another one.
 
 If the user explicitly asks you to work in the main checkout, do that and skip this skill for the session.
+
+## Sweeping finished work first
+
+Nothing removes a worktree or workspace by itself, so they pile up. Before creating a new one, sweep the repository once per session:
+
+1. List what exists: `git worktree list` and `mcp__herd__workspaces` action `list`.
+2. For each one other than the main checkout, look up its pull request with `gh pr list --head <upstream branch> --state all --json number,state`. Use the upstream branch name (`git rev-parse --abbrev-ref @{u}`), because a Herd workspace's local branch name often differs from the pushed one.
+3. Remove it when all of these hold: its pull request is `MERGED` or `CLOSED`, `git status --porcelain` is empty, and `git log @{u}..` is empty. Use `git worktree remove <path>` for a worktree and `mcp__herd__workspaces` action `delete` for a workspace.
+4. Leave everything else alone and list it for the user in one or two lines: open pull requests, branches with no pull request, and anything with uncommitted or unpushed work. A branch with no upstream or a repository with no remote is never removed without asking.
+
+Never sweep the worktree or workspace you are working in, and never one another running session may be using (a pull request that is still open counts as in use).
 
 ## Choosing
 
@@ -116,7 +127,20 @@ Read-only subagents (search, review, research) can stay in the main checkout.
 
 - Commit on the branch. Push and open a pull request only when the user asks.
 - Do not merge into the base branch unless the user asks. For a Herd workspace that includes its `merge` action, which merges without a pull request.
-- Do not remove anything unless the user asks. The branch remains in the repository either way.
-- When the work is done, tell the user how to clean up:
-  - Worktree: `git worktree remove <path>` from the main checkout (it refuses when there are uncommitted changes), plus `herd unlink` inside it first if you linked it.
-  - Herd workspace: `mcp__herd__workspaces` action `delete`, which discards uncommitted changes and drops its cloned database.
+- Removing a git worktree keeps its branch in the repository. Deleting a Herd workspace does not: a workspace has its own `.git`, and despite Herd's "branch preserved in the parent repository" message, commits that were never pushed are lost with it. Push first, or run `git fetch <workspace path> <branch>:<branch>` from the main checkout.
+
+### When to remove
+
+- **Git worktree**: keep it while its pull request is open, because review feedback and CI fixes land there. Remove it once the pull request is merged or closed. A worktree whose `vendor` and `node_modules` are APFS clones costs little real disk space, so keeping it through review is cheap.
+- **Herd workspace with a cloned database**: delete it as soon as the pull request is open and its checks pass. The cloned database is a full copy (several gigabytes for a large site), and creating a new workspace takes one call if review asks for another database change.
+- **Anything with large build output** (a Rust `target` directory, a compiled mobile build): treat it like a cloned database and remove it once the pull request is open.
+- Work with no pull request yet stays until the user says otherwise.
+
+Before removing, confirm `git status --porcelain` is empty and `git log @{u}..` is empty. If either shows work, or the branch has no upstream, tell the user instead of removing.
+
+How to remove:
+
+- Worktree: `git worktree remove <path>` from the main checkout (it refuses when there are uncommitted changes), plus `herd unlink` inside it first if you linked it.
+- Herd workspace: `mcp__herd__workspaces` action `delete`, which discards uncommitted changes and drops its cloned database.
+
+Tell the user in one line what you removed and what you left in place.

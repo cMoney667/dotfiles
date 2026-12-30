@@ -1,11 +1,11 @@
 {
   "cleanupPeriodDays": 365,
-  "attribution": {
-    "pr": "",
-    "commit": ""
-  },
   "env": {
     "CLAUDE_CODE_NO_FLICKER": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
   "permissions": {
     "allow": [
@@ -76,7 +76,100 @@
     "loop": "user-invocable-only",
     "schedule": "user-invocable-only",
     "run": "user-invocable-only",
-    "init": "user-invocable-only"
+    "init": "user-invocable-only",
+    "agents-sdk": "off",
+    "apple-design": "off",
+    "audit-architecture": "off",
+    "auto-update": "off",
+    "basin": "off",
+    "build": "off",
+    "cloudflare": "off",
+    "cloudflare-email-service": "off",
+    "cloudflare-one": "off",
+    "cloudflare-one-migrations": "off",
+    "code-snippet-images": "off",
+    "designing-spatie-rust-ports": "off",
+    "durable-objects": "off",
+    "emil-animations": "off",
+    "emil-ask-emil": "off",
+    "emil-ask-lapse": "off",
+    "emil-borrow-a-brain": "off",
+    "emil-break-ui": "off",
+    "emil-build-a-tool": "off",
+    "emil-color": "off",
+    "emil-component-design": "off",
+    "emil-design-eng": "off",
+    "emil-design-foundations": "off",
+    "emil-design-system-docs": "off",
+    "emil-design-vocabulary": "off",
+    "emil-engineering-vocabulary": "off",
+    "emil-fix-layout-shift": "off",
+    "emil-forms-and-inputs": "off",
+    "emil-get-creative": "off",
+    "emil-marketing-pages": "off",
+    "emil-mobile-native": "off",
+    "emil-performance": "off",
+    "emil-prep-for-prod": "off",
+    "emil-product-thinking": "off",
+    "emil-prototype": "off",
+    "emil-review-animations": "off",
+    "emil-surfaces": "off",
+    "emil-touch-and-accessibility": "off",
+    "emil-typography": "off",
+    "emil-ui-polish": "off",
+    "emil-ui-review": "off",
+    "emil-unslop-code": "off",
+    "emil-unslop-design": "off",
+    "emil-unslop-writing": "off",
+    "emil-writing-skills": "off",
+    "explain-changes": "off",
+    "general-video": "off",
+    "hyperframes": "off",
+    "hyperframes-animation": "off",
+    "hyperframes-audio": "off",
+    "hyperframes-cli": "off",
+    "hyperframes-core": "off",
+    "hyperframes-creative": "off",
+    "hyperframes-keyframes": "off",
+    "hyperframes-registry": "off",
+    "hyperframes-studio": "off",
+    "k2": "off",
+    "liquid-glass": "off",
+    "macos-app-design": "off",
+    "macos-development": "off",
+    "macos-patterns": "off",
+    "mailcoach": "off",
+    "master-build": "off",
+    "media-use": "off",
+    "move-site-to-laravel-cloud": "off",
+    "nextjs-on-cloudflare": "off",
+    "notch-ui": "off",
+    "openprovider-dns": "off",
+    "port-laravel-to-rust": "off",
+    "product-launch-video": "off",
+    "release": "off",
+    "review-code": "off",
+    "rex": "off",
+    "sandbox-migrate-to-next": "off",
+    "sandbox-next": "off",
+    "sandbox-stable": "off",
+    "settings-ui": "off",
+    "spatie-ops": "off",
+    "spatie-package-skeleton": "off",
+    "swiftui-design": "off",
+    "there-there": "off",
+    "turnstile-spin": "off",
+    "typefully": "off",
+    "ui": "off",
+    "update-spatie-docs": "off",
+    "workers-best-practices": "off",
+    "wrangler": "off",
+    "write-freek-dev-blogpost": "off",
+    "writing-html-copy": "off",
+    "flare": "user-invocable-only",
+    "speeding-up-laravel-tests": "user-invocable-only",
+    "review-pr": "user-invocable-only",
+    "laravel-cloud-ops": "user-invocable-only"
   },
   "hooks": {
     "SessionStart": [
@@ -96,16 +189,16 @@
     "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "agent-browser@agent-browser": true,
-    "frontend-design@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": false,
     "superpowers@claude-plugins-official": true,
     "php-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "laravel@laravel": true,
-    "swift-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": false,
+    "swift-lsp@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": true,
-    "asb-skills@asb-skills": true,
-    "typesafe@typesafe-ai": true
+    "asb-skills@asb-skills": false,
+    "typesafe@typesafe-ai": false,
+    "agent-browser@agent-browser": true,
+    "laravel@laravel": true
   },
   "extraKnownMarketplaces": {
     "asb-skills": {
@@ -118,6 +211,18 @@
       "source": {
         "source": "github",
         "repo": "typesafe-ai/skills"
+      }
+    },
+    "agent-browser": {
+      "source": {
+        "source": "github",
+        "repo": "vercel-labs/agent-browser"
+      }
+    },
+    "laravel": {
+      "source": {
+        "source": "github",
+        "repo": "laravel/agent-skills"
       }
     }
   },
